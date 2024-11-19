@@ -98,6 +98,8 @@ static void display(int **map, int nb_rows, int nb_col)
         my_putchar('\n');
     }
     free(max);
+    for (int i = 0; i < nb_rows; i++)
+    free(map[i]);
     free(map);
 }
 

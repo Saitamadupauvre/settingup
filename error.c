@@ -7,14 +7,42 @@
 
 #include "include/my.h"
 
+bool is_lines_correct(char *buffer, int i, int size)
+{
+    int current_size = 0;
+
+    for (i += 1; buffer[i] != '\0'; i++) {
+        current_size = 0;
+        for (; buffer[i] != '\n' && buffer[i] != '\0'; i++)
+            current_size++;
+        if (current_size != size)
+        return false;
+    }
+    return true;
+}
+
 bool is_file(char *path)
 {
     struct stat sb;
     int result = stat(path, &sb);
+    char *buffer;
+    int fd = open(path, O_RDONLY);
+    int i = 0;
+    int size = 0;
+    bool result_return = true;
 
-    if (result == -1)
+    if (result == -1 || fd == -1)
     return false;
-    return true;
+    buffer = malloc(sb.st_size + sizeof(char) * 2);
+    read(fd, buffer, sb.st_size);
+    for (; buffer[i] != '\n'; i++)
+        if (!(buffer[i] >= '0' && buffer[i] <= '9'))
+            return false;
+    for (i += 1; buffer[i] != '\n'; i++)
+    size++;
+    result_return = is_lines_correct(buffer, i, size);
+    free(buffer);
+    return result_return;
 }
 
 bool is_patern(char *number, char *patern)
