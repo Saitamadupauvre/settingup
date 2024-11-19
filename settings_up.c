@@ -101,11 +101,11 @@ static void display(int **map, int nb_rows, int nb_col)
     free(map);
 }
 
-void settings_up_file(char **argv)
+void settings_up_file(char *argv)
 {
-    int nb_rows = fs_get_number_from_first_line(argv[1]);
-    int nb_col = get_size_line(argv[1]);
-    int **map = load_2d_arr_from_file(argv[1], nb_rows, nb_col);
+    int nb_rows = fs_get_number_from_first_line(argv);
+    int nb_col = get_size_line(argv);
+    int **map = load_2d_arr_from_file(argv, nb_rows, nb_col);
 
     display(map, nb_rows, nb_col);
 }
@@ -130,10 +130,14 @@ void settings_up_patern(char **argv)
 
 int main(int argc, char **argv)
 {
-    if (argc == 3) {
+    int error = error_handling(argc, argv);
+
+    if (error == -1)
+    return 84;
+    if (error == 0) {
         settings_up_patern(argv);
     } else {
-        settings_up_file(argv);
+        settings_up_file(argv[error]);
     }
     return 0;
 }
