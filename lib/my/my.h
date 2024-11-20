@@ -32,4 +32,5 @@ int fs_get_number_from_first_line(char const *filepath);
 int my_getnbr(char const *str);
 int find_biggest_square(char **map, int nb_rows, int nb_cols, int *position);
 int error_handling(int argc, char **argv);
+int get_size_line(char const *filepath);
 #endif

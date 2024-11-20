@@ -22,6 +22,16 @@ bool is_lines_correct(char *buffer, int i, int size, int size_file)
     return true;
 }
 
+bool other_check(char *buffer, int i, int size, struct stat *sb)
+{
+    for (; buffer[i] != '\n'; i++)
+        if (!(buffer[i] >= '0' && buffer[i] <= '9'))
+            return false;
+    for (i += 1; buffer[i] != '\n'; i++)
+    size++;
+    return is_lines_correct(buffer, i, size, sb->st_size);
+}
+
 bool is_file(char *path)
 {
     struct stat sb;
@@ -36,12 +46,7 @@ bool is_file(char *path)
     return false;
     buffer = malloc(sb.st_size + sizeof(char) * 2);
     read(fd, buffer, sb.st_size);
-    for (; buffer[i] != '\n'; i++)
-        if (!(buffer[i] >= '0' && buffer[i] <= '9'))
-            return false;
-    for (i += 1; buffer[i] != '\n'; i++)
-    size++;
-    result_return = is_lines_correct(buffer, i, size, sb.st_size);
+    result_return = other_check(buffer, i, size, &sb);
     free(buffer);
     return result_return;
 }
