@@ -20,6 +20,7 @@ typedef struct every_int {
     int x;
     int y;
     int size;
+    int current_num;
 }list_int_t;
 void my_putchar(char c);
 int my_put_nbr(long long nb);

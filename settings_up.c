@@ -70,33 +70,46 @@ static list_int_t *change_value(int **map, int nb_rows, int nb_col)
     return list_int;
 }
 
-void show_character(int **map, list_int_t *max, int i, int j)
+void put_character(list_int_t *max, int i, int j, char **map_char)
 {
-    if (map[i][j] == 0) {
-        my_putchar('o');
+    if (max->current_num == 0) {
+        map_char[i][j] = 'o';
         return;
     }
     if ((i > max->x - max->size &&
         i <= max->x && j > max->y - max->size &&
         j <= max->y) || max->y == -1) {
-        my_putchar('x');
+        map_char[i][j] = 'x';
         return;
     } else
-    my_putchar('.');
+    map_char[i][j] = '.';
+}
+
+static void display_char(char **what_to_show, int nb_rows, int nb_col)
+{
+    for (int i = 0; i < nb_rows; i++) {
+        write(1, what_to_show[i], nb_col + 1);
+        my_putchar('\n');
+        free(what_to_show[i]);
+    }
 }
 
 static void display(int **map, int nb_rows, int nb_col)
 {
     list_int_t result = {0, 0, 0};
     list_int_t *max = change_value(map, nb_rows, nb_col);
+    char **what_to_show = malloc(sizeof(char *) * (nb_rows));
 
     for (int i = 0; i < nb_rows; i++) {
+        what_to_show[i] = malloc(sizeof(char) * (nb_col + 1));
         for (int j = 0; j < nb_col; j++) {
-            show_character(map, max, i, j);
+            max->current_num = map[i][j];
+            put_character(max, i, j, what_to_show);
             max->y = map[i][j] != 0 && max->y == -1 ? 0 : max->y;
         }
-        my_putchar('\n');
     }
+    display_char(what_to_show, nb_rows, nb_col);
+    free(what_to_show);
     free(max);
     for (int i = 0; i < nb_rows; i++)
     free(map[i]);
