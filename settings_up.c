@@ -64,7 +64,7 @@ static list_int_t *change_value(int **map, int nb_rows, int nb_col)
             check_for_change(map[i][j], list_int, i, j);
         }
     }
-    if (nb_rows <= 1 || nb_col <= 1) {
+    if (nb_rows <= 1 || nb_col <= 1 || list_int->size == 0) {
         list_int->size = 1;
         list_int->x = -1;
         list_int->y = -1;
