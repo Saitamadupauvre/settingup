@@ -27,6 +27,8 @@ bool other_check(char *buffer, int i, int size, struct stat *sb)
     for (; buffer[i] != '\n'; i++)
         if (!(buffer[i] >= '0' && buffer[i] <= '9'))
             return false;
+    if (i == 0)
+    return false;
     for (i += 1; buffer[i] != '\n'; i++)
     size++;
     return is_lines_correct(buffer, i, size, sb->st_size);
