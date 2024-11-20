@@ -7,10 +7,11 @@
 
 #include "include/my.h"
 
-bool is_lines_correct(char *buffer, int i, int size)
+bool is_lines_correct(char *buffer, int i, int size, int size_file)
 {
     int current_size = 0;
 
+    buffer[size_file] = '\0';
     for (i += 1; buffer[i] != '\0'; i++) {
         current_size = 0;
         for (; buffer[i] != '\n' && buffer[i] != '\0'; i++)
@@ -40,7 +41,7 @@ bool is_file(char *path)
             return false;
     for (i += 1; buffer[i] != '\n'; i++)
     size++;
-    result_return = is_lines_correct(buffer, i, size);
+    result_return = is_lines_correct(buffer, i, size, sb.st_size);
     free(buffer);
     return result_return;
 }
