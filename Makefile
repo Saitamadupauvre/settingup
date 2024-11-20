@@ -13,7 +13,7 @@ NAME	=	setting_up
 
 all:
 	make -C $(FOLDER) all
-	gcc $(SRC) -L ./lib/my/ -lmy -o $(NAME) -W -Wall -Wextra -Werror -g3
+	gcc $(SRC) -L ./lib/my/ -lmy -o $(NAME) -W -Wall -Wextra -Werror
 
 clean:
 	make -C $(FOLDER) clean
