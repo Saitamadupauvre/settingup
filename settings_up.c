@@ -15,6 +15,8 @@ int get_size_line(char const *filepath)
     int result = 0;
     int i = 0;
 
+    if (size < 0)
+    return -1;
     for (; buffer[i] != '\n' && buffer[i] != '\0'; i++);
     i++;
     for (; buffer[i] != '\0'; i++) {
@@ -88,7 +90,7 @@ void put_character(list_int_t *max, int i, int j, char **map_char)
 static void display_char(char **what_to_show, int nb_rows, int nb_col)
 {
     for (int i = 0; i < nb_rows; i++) {
-        write(1, what_to_show[i], nb_col + 1);
+        write(1, what_to_show[i], nb_col);
         my_putchar('\n');
         free(what_to_show[i]);
     }
@@ -96,7 +98,6 @@ static void display_char(char **what_to_show, int nb_rows, int nb_col)
 
 static void display(int **map, int nb_rows, int nb_col)
 {
-    list_int_t result = {0, 0, 0};
     list_int_t *max = change_value(map, nb_rows, nb_col);
     char **what_to_show = malloc(sizeof(char *) * (nb_rows));
 
@@ -131,7 +132,6 @@ void settings_up_patern(char **argv)
     char *patern = argv[2];
     int **map = malloc(sizeof(int *) * nb);
     int current = 0;
-    list_int_t result = {0, 0, 0};
 
     for (int i = 0; i < nb; i++) {
         map[i] = malloc(sizeof(int) * nb);
