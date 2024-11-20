@@ -48,14 +48,18 @@ bool is_file(char *path)
 
 bool is_patern(char *number, char *patern)
 {
+    int size = 0;
+
     for (int i = 0; number[i] != '\0'; i++) {
         if (!(number[i] >= '0' && number[i] <= '9'))
         return false;
     }
-    for (int i = 0; patern[i] != '\0'; i++) {
-        if (patern[i] != '.' && patern[i] != 'o')
+    for (; patern[size] != '\0'; size++) {
+        if (patern[size] != '.' && patern[size] != 'o')
         return false;
     }
+    if (size == 0)
+    return false;
     return true;
 }
 
